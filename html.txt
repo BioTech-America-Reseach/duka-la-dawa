@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. William | Tiba Asili & Hekima</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Animate On Scroll Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-emerald: #013220;
+            --luxury-black: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--luxury-black);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1512036630234-a6902da28565?q=80&w=2070&auto=format&fit=crop'); /* Unaweza kubadili picha hapa */
+            background-size: cover;
+            background-position: center;
+            border-bottom: 2px solid var(--primary-gold);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* Product Grid */
+        .container {
+            max-width: 1200px;
+            margin: -50px auto 50px;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Product Card Styling */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-gold);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Control Kiasi (Quantity) */
+        .qty-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary-gold);
+            color: black;
+        }
+
+        input[type="number"] {
+            background: transparent;
+            border: none;
+            color: white;
+            width: 40px;
+            text-align: center;
+            font-size: 1.1rem;
+            -moz-appearance: textfield;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Buy Button Animation */
+        .buy-btn {
+            background: linear-gradient(45deg, var(--primary-gold), #b8860b);
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .buy-btn:hover {
+            letter-spacing: 2px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .buy-btn svg {
+            width: 20px;
+            fill: black;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.5;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            header { height: 40vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p data-aos="fade-up">Hekima ya Miaka 70</p>
+        <h1 data-aos="fade-down">DR. WILLIAM CLINIC</h1>
+        <p data-aos="fade-up" style="font-size: 0.9rem;">Tiba Asili • Nyota • Uzima</p>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+
+            <!-- Bidhaa Namba 1 -->
+            <div class="card" data-aos="zoom-in">
+                <img src="https://images.unsplash.com/photo-1611080626919-7cf5a969fc8f?q=80&w=1964&auto=format&fit=crop" alt="Dawa">
+                <h2>Al-Shifa (Mchanganyiko)</h2>
+                <p class="description">Dawa maalum ya kusafisha mfumo wa damu na kuondoa sumu mwilini. Inatibu maradhi zaidi ya kumi.</p>
+                <span class="price" id="price-1">TZS 180,000</span>
+                
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="updateQty('qty-1', -1)">-</button>
+                    <input type="number" id="qty-1" value="1" readonly>
+                    <button class="qty-btn" onclick="updateQty('qty-1', 1)">+</button>
+                </div>
+
+                <button class="buy-btn" onclick="buyNow('Al-Shifa', 180000, 'qty-1')">
+                    <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.437 2.503 1.169 3.466L6.149 21.233l5.999-1.579c.965.592 2.103.941 3.32.941 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.766-5.766-5.766zm4.961 8.221c-.203.114-1.203.595-1.39.662-.187.068-.323.102-.458-.102-.134-.203-.525-.662-.644-.797-.119-.134-.237-.152-.44-.034-.203.114-.855.353-1.63 1.045-.603.536-1.011 1.199-1.129 1.402-.119.203-.013.312.088.413.091.091.203.237.305.356.101.119.135.203.203.339.068.135.034.254-.017.356-.051.102-.458 1.102-.627 1.51-.165.399-.347.343-.476.336-.123-.007-.263-.009-.408-.009-.145 0-.381.054-.579.273-.198.219-.757.74-.757 1.803s.773 2.088.881 2.231c.108.145 1.52 2.32 3.681 3.253.514.223.916.356 1.23.456.517.164.987.141 1.359.086.414-.061 1.272-.519 1.452-1.021.18-.501.18-.93.126-1.021-.054-.09-.198-.145-.402-.259z"/></svg>
+                    Nunua Sasa
+                </button>
+            </div>
+
+            <!-- Bidhaa Namba 2 -->
+            <div class="card" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=2070&auto=format&fit=crop" alt="Dawa">
+                <h2>Kifunguo Kiroho (Spiritual)</h2>
+                <p class="description">Maalum kwa kuondoa nuksi, mikosi, na kufungua milango ya bahati iliyofungwa kwa giza.</p>
+                <span class="price" id="price-2">TZS 210,000</span>
+                
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="updateQty('qty-2', -1)">-</button>
+                    <input type="number" id="qty-2" value="1" readonly>
+                    <button class="qty-btn" onclick="updateQty('qty-2', 1)">+</button>
+                </div>
+
+                <button class="buy-btn" onclick="buyNow('Kifunguo Kiroho', 210000, 'qty-2')">
+                    Nunua Sasa
+                </button>
+            </div>
+
+            <!-- Bidhaa Namba 3 -->
+            <div class="card" data-aos="zoom-in" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=2070&auto=format&fit=crop" alt="Dawa">
+                <h2>Mkombozi (Vimbe Maji)</h2>
+                <p class="description">Dose maalum kwa ajili ya kuyeyusha vimbe maji na matatizo yote ya uzazi kwa wanawake.</p>
+                <span class="price" id="price-3">TZS 320,000</span>
+                
+                <div class="qty-box">
+                    <button class="qty-btn" onclick="updateQty('qty-3', -1)">-</button>
+                    <input type="number" id="qty-3" value="1" readonly>
+                    <button class="qty-btn" onclick="updateQty('qty-3', 1)">+</button>
+                </div>
+
+                <button class="buy-btn" onclick="buyNow('Mkombozi VIP', 320000, 'qty-3')">
+                    Nunua Sasa
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 DR. WILLIAM CLINIC. Hekima na Tiba kwa Urahisi.
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000 });
+
+        // Namba ya simu ya Dr. William (Ibadilishe hapa)
+        const WHATSAPP_NUMBER = "255762286282";
+
+        function updateQty(id, delta) {
+            let input = document.getElementById(id);
+            let val = parseInt(input.value) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        function buyNow(name, price, qtyId) {
+            let qty = document.getElementById(qtyId).value;
+            let total = price * qty;
+            
+            // Format namba ya hela
+            let formattedTotal = total.toLocaleString();
+
+            // Tengeneza Ujumbe wa WhatsApp
+            let message = `Habari Dr. William, naomba kununua bidhaa ifuatayo:\n\n` +
+                          `📌 *Bidhaa:* ${name}\n` +
+                          `🔢 *Kiasi (Qty):* ${qty}\n` +
+                          `💰 *Jumla:* TZS ${formattedTotal}\n\n` +
+                          `Nipo tayari kwa maelekezo ya malipo na usafirishaji.`;
+
+            let url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            
+            // Animation kabla ya kufunguka
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
